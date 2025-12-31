@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Search Website</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      width: 500px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      cursor: pointer;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 4px;
+    }
+    #result {
+      margin-top: 20px;
+      padding: 15px;
+      background: #f9f9f9;
+      border-radius: 5px;
+      min-height: 60px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>AI Search</h2>
+  <input id="searchInput" placeholder="Search anything..." />
+  <button onclick="aiSearch()">Search</button>
+  <div id="result"></div>
+</div>
+
+<script>
+  function aiSearch() {
+    const query = document.getElementById("searchInput").value.trim();
+    const result = document.getElementById("result");
+
+    if (!query) {
+      result.innerHTML = "Please enter a search.";
+      return;
+    }
+
+    result.innerHTML = "Thinking...";
+
+    // Simple AI-style response generator
+    setTimeout(() => {
+      result.innerHTML = `
+        <strong>AI Result:</strong><br><br>
+        You searched for "<em>${query}</em>".<br><br>
+        This is an AI-generated response explaining or answering your search
+        in a smart and human-like way. You can upgrade this later to use
+        a real AI model.
+      `;
+    }, 800);
+  }
+</script>
+
+</body>
+</html>
